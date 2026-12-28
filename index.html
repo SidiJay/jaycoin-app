@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en"><style>
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:14px 18px;border-radius:14px;border:1px solid #FACC15;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:14px;font-weight:600;z-index:9999;opacity:0;pointer-events:none;transition:.3s;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<script>
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show')},3000)}
+</script><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JayCoin + Board Page</title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JayCoin">
+<link rel="apple-touch-icon" href="https://jaycoin.netlify.app/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#070B14;color:#fff}.hidden{display:none!important}
+.wrap{max-width:460px;margin:0 auto;padding:12px;padding-bottom:30px}.top{display:flex;justify-content:space-between;align-items:center;padding:8px 4px}.logoIcon{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FFA500);display:flex;align-items:center;justify-content:center;color:#000;font-weight:900;font-size:20px}.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px;margin:12px 0}.gold{background:linear-gradient(135deg,#FFD700,#FFA500,#FF8C00);color:#000}.btn{width:100%;padding:15px;border-radius:14px;border:0;font-weight:900;font-size:15px;cursor:pointer;margin-top:10px;min-height:52px}.btnW{background:#fff;color:#000}.btnG{background:#22c55e;color:#fff}.btnR{background:#ef4444;color:#fff}.btnY{background:#facc15;color:#000}.inp{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.4);color:#fff;outline:none;font-size:16px}.pass{-webkit-text-security:disc}.small{font-size:12px;color:#9CA3AF}.yellow{color:#FACC15}.coin{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFE55C,#FFC700 45%,#B8860B);display:flex;align-items:center;justify-content:center;font-size:55px;font-weight:900;color:#7A5A00;border:6px solid #FFF3A0;margin:10px auto}.mining{animation:sp 1.2s infinite}@keyframes sp{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}.prog{height:12px;background:#1F2937;border-radius:99px;overflow:hidden}.prog>div{height:100%;background:linear-gradient(90deg,#FFD700,#FF8C00)}.tabs{display:flex;gap:6px;margin:12px 0}.tab{flex:1;padding:13px 4px;border-radius:12px;font-weight:900;font-size:12px;text-align:center;cursor:pointer;background:rgba(255,255,255,.1)}.tabA{background:#FFD700!important;color:#000!important}.row{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.3);padding:10px 12px;border-radius:12px;margin:6px 0;font-size:14px}.center{text-align:center}.msg{color:#F87171;font-size:13px;font-weight:700;text-align:center;min-height:20px;margin-top:8px}.msg{...}
+@keyframes jj{0%{transform:translateX(0px) rotate(0deg)}50%{transform:translateX(12px) rotate(10deg) scale(1.1)}100%{transform:translateX(0px) rotate(0deg)}}80%{transform:scale(1.2) rotate(10deg)}100%{transform:scale(1) rotate(0deg)}}
+</style>
+</head>
+<!-- JAYCOIN SPLASH -->
+<div id="jaySplash" style="position:fixed;inset:0;background:#000;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <img src="logo.png" style="width:180px;height:180px;object-fit:contain;animation:jBounce 1.2s infinite;" onerror="this.style.display='none'">
+</div>
+<style>
+@keyframes jBounce{
+  0%,100%{ transform: translateY(0) scale(1); }
+  50%{ transform: translateY(-10px) scale(1.03); }
+}
+#jaySplash{ transition: opacity 0.6s; }
+</style>
+<script>
+setTimeout(function(){
+  var s = document.getElementById('jaySplash');
+  if(s){ s.style.opacity='0'; setTimeout(function(){ s.style.display='none'; }, 600); }
+}, 5000);
+</script>
+<!-- END SPLASH --><div id="toast"></div><div id="maintOverlay" style="display:none;position:fixed;inset:0;background:#0f172a;color:#fff;z-index:9999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">
+<div style="font-size:50px">🛠️</div>
+<h2 style="margin:12px 0 6px">JayCoin is Under Maintenance</h2>
+<p style="color:#94a3b8;font-size:14px;line-height:1.6">We are upgrading JayCoin to serve you better.<br>Please check back soon...</p>
+<p style="font-size:12px;color:#facc15;margin-top:16px">- Team JayCoin -</p>
+</div><div class="wrap">
+<div class="top" style="margin-top:38px"><div style="display:flex;gap:8px;align-items:center"><div class="logoIcon" style="display:flex;align-items:center;justify-content:center;animation:jj 3s infinite">J</div><div><b>JayCoin</b><div class="small">Mine • Earn • Grow</div></div></div><div style="background:rgba(255,255,255,.1);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700">🟢 Mining</div></div>
+
+<div id="loginBox" class="card">
+<h2 style="margin:0">Mine JayCoin<br><span class="yellow">FREE Every 4 Hours</span></h2>
+<div id="loginPart"><p><b>LOGIN</b></p><input id="loginUsername" type="text" placeholder="Username e.g JAYCOIN" autocomplete="off" class="inp" /><input id="loginPassword" type="text" placeholder="Password" autocomplete="off" class="inp pass" /><button type="button" onclick="myLogin()" class="btn btnW">LOGIN →</button><button type="button" onclick="showCreate()" class="btn gold">NO ACCOUNT? CREATE →</button></div><!-- SUPPORT - LOGIN ONLY -->
+<div style="text-align:center;margin-top:14px;">
+  <div style="color:#aaa;font-size:12px;">Having trouble logging in?</div>
+  <a href="mailto:jaycoin.support@gmail.com?subject=JayCoin%20Support%20-%20Login%20Help&body=Hello%20JayCoin%20Team%2C%20I%20need%20help%20with%20my%20account.%20My%20username%20is%3A%20" style="display:inline-block;margin-top:6px;color:#FFD700;font-weight:900;font-size:13px;text-decoration:none;">💬 Contact JayCoin Team</a>
+  <div style="color:#777;font-size:11px;margin-top:4px;">We will reply shortly.</div>
+</div>
+<div id="createPart" class="hidden"><p><b>CREATE ACCOUNT</b><p style="font-size:11px;color:#FFD700;text-align:center;">⚠️ DP must be your REAL FACE. No glasses, no mask, no face cover. It will help us recover your account if you forget password.</p><input id="createUsername" type="text" placeholder="Choose Username" autocomplete="off" class="inp" /><input id="phoneInput" type="text" placeholder="Phone e.g +1 234 567 8900" autocomplete="off" class="inp" /><input id="createPassword" type="text" placeholder="Password 4+ chars" autocomplete="off" class="inp pass" /><button type="button" onclick="myCreate()" class="btn gold">CREATE ACCOUNT →</button><button type="button" onclick="showLogin()" class="btn btnW">HAVE ACCOUNT? LOGIN →</button></div>
+<div id="msg" class="msg"></div>
+</div>
+
+<div id="app" class="hidden"><div id="noticeBox" style="display:none;text-align:center;background:#ffcc00;color:#000;padding:8px;border-radius:10px;margin:10px;"></div>
+<!-- WELCOME + DP ALWAYS SHOW -->
+<div id="welcomeBox" style="display:flex;align-items:center;justify-content:space-between;padding:12px 4px 4px;">
+  <div>
+    <div style="font-size:19px;font-weight:900;color:#fff;">Welcome, <span id="welcomeName" style="color:#FFD700;">@Sidi</span> 👋</div>
+    <div style="font-size:12px;color:#aaa;margin-top:2px;">Mine, Earn and Grow your JayCoin today.</div>
+    <div style="font-size:11px;color:#888;margin-top:2px;">Tap photo to change</div>
+<div style="font-size:11px;color:#FFD700;margin-top:2px;">⚠️ DP is compulsory for recovery. Must be YOUR REAL FACE — No glasses, no mask, no face cover.</div>
+  </div>
+
+  <label style="position:relative;cursor:pointer;flex-shrink:0;">
+    <img id="userDP" src="" style="width:62px;height:62px;border-radius:50%;object-fit:cover;background:#222;border:2px solid #FFD700;display:none;">
+    <div id="userDPPlaceholder" style="width:62px;height:62px;border-radius:50%;background:#222;border:2px solid #FFD700;display:flex;align-items:center;justify-content:center;font-size:26px;">👤</div>
+    <span style="position:absolute;bottom:0;right:0;background:#FFD700;color:#000;font-size:11px;border-radius:50%;width:19px;height:19px;display:flex;align-items:center;justify-content:center;font-weight:900;">+</span>
+    <input type="file" id="dpInput" accept="image/*" style="display:none;">
+  </label>
+</div>
+
+<script>
+// DP ALWAYS SHOW + SAVE
+var dpInput = document.getElementById('dpInput');
+var dpImg = document.getElementById('userDP');
+var dpPh = document.getElementById('userDPPlaceholder');
+function loadDP(){
+  var user = document.getElementById('myUser') ? document.getElementById('myUser').textContent : 'guest';
+  var saved = localStorage.getItem('jaycoin_dp_' + user);
+  if(saved){ dpImg.src = saved; dpImg.style.display='block'; dpPh.style.display='none'; }
+}
+loadDP();
+setInterval(loadDP, 1000);
+dpInput.onchange = function(e){
+  var file = e.target.files[0]; if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement('canvas'); c.width=200; c.height=200;
+      c.getContext('2d').drawImage(img,0,0,200,200);
+      var small = c.toDataURL('image/jpeg',0.7);
+      var user = document.getElementById('myUser') ? document.getElementById('myUser').textContent : 'guest';
+      localStorage.setItem('jaycoin_dp_' + user, small);try{
+  var allU = JSON.parse(localStorage.getItem('jaycoin_users')||'{}');
+  if(allU[user]){ allU[user].dp = small; localStorage.setItem('jaycoin_users', JSON.stringify(allU)); }
+  if(typeof A!=='undefined' && A[user]){ A[user].dp = small; }
+  if(typeof allUsers!=='undefined' && allUsers[user]){ allUsers[user].dp = small; }
+  if(typeof saveUsers==='function'){ saveUsers(); }
+  if(typeof fbSave==='function'){ fbSave(); }
+}catch(e){}
+      dpImg.src = small; dpImg.style.display='block'; dpPh.style.display='none';
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+};
+</script><script>
+setInterval(function(){
+  var u = document.getElementById('myUser');
+  var w = document.getElementById('welcomeName');
+  if(u && w && u.textContent){ w.textContent = '@' + u.textContent; }
+}, 1000);
+</script><div class="card" style="background:linear-gradient(135deg,#FACC15,#F97316);color:#000"><p style="font-size:11px;font-weight:700;margin:0">YOUR BALANCE • @<span id="myUser"></span></p><div style="display:flex;align-items:flex-end;gap:6px"><h1 style="font-size:38px;margin:4px 0" id="balance">0.00</h1><b>JC</b></div><div style="display:flex;gap:8px;margin-top:10px"><div onclick="showReferrals()" style="flex:1;background:rgba(0,0,0,.2);border-radius:12px;padding:8px;text-align:center"><div class="small" style="color:#000">👥 Referrals ›</div><b id="refCount">0</b></div><div style="flex:1;background:rgba(0,0,0,.2);border-radius:12px;padding:8px;text-align:center"><div class="small" style="color:#000">Earn</div><b id="taskCount">0</b></div><div style="flex:1;background:rgba(0,0,0,.2);border-radius:12px;padding:8px;text-align:center"><div class="small" style="color:#000">Total</div><b id="totalMined">0</b></div></div></div></script></div></div>
+<div class="tabs"><div id="tMine" class="tab tabA" onclick="showTab('mine')">⛏️ Mine</div><div id="tTask" class="tab" onclick="showTab('tasks')">✅ Earn</div><div id="tSend" class="tab" onclick="showTab('send')">💸 Send</div><div id="tBoard" class="tab" onclick="showTab('board')">🌱 Grow</div><div id="tAcc" class="tab" onclick="showTab('account')">👤 Account</div></div>
+<div id="sendTab" class="hidden"><div class="card"><h3>💸 Send JC</h3>   <p id="sendStatus">🟢 Sending is OPEN! You can send JC now.</p><div id="sendForm"><input id="sendTo" placeholder="To Username" class="inp" /><input id="sendAmt" type="number" placeholder="Amount JC" class="inp" /><button type="button" onclick="mySend()" class="btn gold">SEND JC →</button></div></div></div>
+<div id="mineTab"><div class="center"><div id="coin" class="coin">J</div><p id="statusText" class="yellow"><b>Ready to Mine</b></p><p id="timer" style="font-size:32px;font-weight:900">04:00:00</p><div class="prog" style="width:85%;margin:0 auto"><div id="prog" style="width:0%"></div></div><p class="small">Session: <span id="sessionEarn">0.00</span> JC</p></div><div style="display:flex;gap:8px"><button type="button" id="mineBtn" onclick="myMine()" class="btn gold" style="flex:1">▶ START MINING</button><button type="button" id="claimBtn" onclick="myClaim()" class="btn btnG" style="flex:1">CLAIM</button></div><div style="text-align:center;margin:10px 0">
+<script>
+  atOptions = {
+    'key' : '4c58fdaf6e1a8afcf05a19788fbcfc14',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/4c58fdaf6e1a8afcf05a19788fbcfc14"></script>
+</div><div class="card"><b>👥 Invite & Earn +50 JC</b><div style="display:flex;gap:8px;margin-top:8px"><input id="refLink" readonly class="inp" style="margin:0" /><button type="button" onclick="myCopy()" class="btn btnW" style="width:80px;margin:0">Copy</button></div></div></div>
+
+<div id="tasksTab" class="hidden"><div class="card"><div class="row"><div><b>✅ Daily Check-in</b><div class="small"><span id="checkinStatus">Available!</span></div></div><button type="button" onclick="myCheckin()" class="btn gold" style="width:90px;margin:0">+50 JC</button></div><div class="row"><div><b>📺 Watch Ad</b><div class="small"><span id="adTaskStatus">Ready!</span></div></div><button type="button" onclick="myAdTask()" class="btn btnR" style="width:90px;margin:0">+50 JC</button></div><div class="row"><div><b>📣 Share</b><div class="small">Share link, +50 JC</div></div><button type="button" onclick="myShare()" class="btn btnG" style="width:90px;margin:0">+50 JC</button></div><div class="row"><div><b>⚡ Boost x5</b><div class="small"><span id="boostText" class="hidden" style="color:#22c55e">Active!</span></div></div><button type="button" onclick="myBoost()" class="btn btnY" style="width:90px;margin:0">Boost</button></div><div style="margin-top:12px"><b>👥 Follow Tasks - 50 JC each</b></div>
+<div class="row"><div><b>Follow on WhatsApp</b><div class="small">+50 JC, once</div></div><div style="display:flex;gap:6px"><button type="button" onclick="openFollow('follow_whatsapp','https://whatsapp.com/channel/0029Vb5oLDNKwqSMseRibu2C')" class="btn btnW" style="width:70px;margin:0">Follow</button><button type="button" id="claim_follow_whatsapp" onclick="claimFollow('follow_whatsapp')" class="btn btnG" style="width:80px;margin:0">Claim +50</button></div></div>
+<div class="row"><div><b>Follow on TikTok</b><div class="small">+50 JC, once</div></div><div style="display:flex;gap:6px"><button type="button" onclick="openFollow('follow_tiktok','https://tiktok.com/@jaycoin_')" class="btn btnW" style="width:70px;margin:0">Follow</button><button type="button" id="claim_follow_tiktok" onclick="claimFollow('follow_tiktok')" class="btn btnG" style="width:80px;margin:0">Claim +50</button></div></div>
+<div class="row"><div><b>Join Telegram</b><div class="small">+50 JC, once</div></div><div style="display:flex;gap:6px"><button type="button" onclick="openFollow('follow_tg','https://t.me/JayCoin_Channel')" class="btn btnW" style="width:70px;margin:0">Join</button><button type="button" id="claim_follow_tg" onclick="claimFollow('follow_tg')" class="btn btnG" style="width:80px;margin:0">Claim +50</button></div></div>
+<div class="row"><div><b>Subscribe on YouTube</b><div class="small">+50 JC, once</div></div><div style="display:flex;gap:6px"><button type="button" onclick="openFollow('follow_yt','https://youtube.com/@Jay_Coin')" class="btn btnW" style="width:70px;margin:0">Sub</button><button type="button" id="claim_follow_yt" onclick="claimFollow('follow_yt')" class="btn btnG" style="width:80px;margin:0">Claim +50</button></div></div></div></div>
+<!-- PATCH 2 DONE - BOARD PAGE ADDED HERE -->
+<div id="boardTab" class="hidden"><div class="card"><b>🏆 Top Miners — Top 10</b>
+<div id="totalUsersShow" style="color:#FFD700;font-weight:bold;margin-top:6px;">👥 Total Users: ...</div><p class="small">Highest balance first. Mine + Tasks + Invite to climb.</p><div id="boardList"><p class="small center">Loading board... </p></div><p class="small center" id="myRank"></p></div></div>
+
+<!-- ACCOUNT + USER SETTINGS -->
+<div id="accountTab" class="hidden">
+<div class="card"><b>👤 My Account</b><p class="small">Joined: <span id="accJoined">-</span> • Referrer: <span id="accReferrer">None</span></p><div class="row"><span>Username</span><b id="accUser">-</b></div><div class="row"><span>Phone</span><b id="accPhone">-</b></div><div class="row"><span>Balance</span><b id="accBal">0 JC</b></div><div class="row"><span>Total</span><b id="accTotal">0 JC</b></div><div class="row"><span>Referrals</span><b id="accRef">0</b></div><div class="row"><span>My Link</span><b id="accLink" style="font-size:11px;max-width:150px;overflow:hidden">-</b></div></div>
+<div class="card"><b>⚙️ User Settings</b>
+<p style="font-size:13px"><b>✏️ Update Phone</b></p>
+<input id="newPhone" placeholder="New phone e.g 123..." autocomplete="off" class="inp">
+<button type="button" onclick="updatePhone()" class="btn btnW">SAVE PHONE</button>
+<p style="font-size:13px"><b>🔑 Change Password</b></p>
+<input id="newPass" type="text" placeholder="New password 4+ chars" autocomplete="off" class="inp pass">
+<button type="button" onclick="changePass()" class="btn btnY">CHANGE PASSWORD</button>
+<p style="font-size:13px"><b>🔔 Mining Reminder</b></p>
+<div class="row"><span>Remind me when mining done</span><b id="notifState">ON</b></div>
+<button type="button" onclick="toggleNotif()" class="btn" style="background:rgba(255,255,255,.1);color:#fff">TOGGLE REMINDER ON / OFF</button>
+<button type="button" onclick="myLogout()" class="btn" style="background:rgba(239,68,68,.2);color:#FCA5A5;border:1px solid rgba(239,68,68,.4)">LOGOUT</button>
+<button type="button" onclick="deleteAccount()" class="btn" style="background:#ef4444;color:#fff">DELETE MY ACCOUNT</button>
+</div>
+</div>
+<p class="small center">JayCoin • Mine Earn Grow</p>
+</div></div>
+<script>
+SITE_LINK='https://jay-coin.netlify.app/';
+function getBaseLink(){var h=window.location.href.split('?')[0].split('#')[0]; if(h.indexOf('file://')===0||h.indexOf('127.0.0.1')!==-1||h.indexOf('localhost')!==-1){return SITE_LINK;} return h;}
+function getRefLink(u){return getBaseLink()+'?ref='+encodeURIComponent(u);}
+function getRefFromUrl(){try{return new URLSearchParams(window.location.search).get('ref')||'';}catch(e){return '';}}
+function showCreate(){document.getElementById('loginPart').classList.add('hidden');document.getElementById('createPart').classList.remove('hidden');document.getElementById('msg').innerText='';}
+function showLogin(){document.getElementById('createPart').classList.add('hidden');document.getElementById('loginPart').classList.remove('hidden');document.getElementById('msg').innerText='';}
+function findUser(n){var k=Object.keys(allUsers);for(var i=0;i<k.length;i++){if(k[i].toLowerCase()===n.toLowerCase())return k[i];}return null;}
+var allUsers={};try{allUsers=JSON.parse(localStorage.getItem('jaycoin_users')||'{}');}catch(e){}
+var state=null;var boostUntil=parseInt(localStorage.getItem('jaycoin_boost')||'0');
+var notifOn = localStorage.getItem('jaycoin_notif')!=='0';
+function setMsg(t){document.getElementById('msg').innerText=t;}
+function saveAll(){if(state)allUsers[state.user]=state;localStorage.setItem('jaycoin_users',JSON.stringify(allUsers));localStorage.setItem('jaycoin_current',state?state.user:'');render();renderAccount();}
+function myLogin(){var u=document.getElementById('loginUsername').value.trim();var pw=document.getElementById('loginPassword').value;if(!u||!pw){setMsg('❌ Type username AND password');return;}var rk=findUser(u);if(!rk){setMsg('❌ No account for '+u+'. Tap  CREATE.');showCreate();document.getElementById('createUsername').value=u;return;}var acc=allUsers[rk];if(acc.banned){setMsg('⛔ You are BANNED. Contact Admin.');return;}if(acc.password&&acc.password!==pw){setMsg('❌ Wrong password for '+rk);return;}state=acc; acc=allUsers[rk];if(acc.password&&acc.password!==pw){setMsg('❌ Wrong password for '+rk);return;}state=acc;var pend={};try{pend=JSON.parse(localStorage.getItem('jaycoin_pending')||'{}');}catch(e){}if(pend[rk]){state.balance+=pend[rk];state.total+=pend[rk];state.ref++;delete pend[rk];localStorage.setItem('jaycoin_pending',JSON.stringify(pend));}fixState();saveAll();showApp();}
+function myCreate(){var  u=document.getElementById('createUsername').value.trim();var pw=document.getElementById('createPassword').value;var ph=document.getElementById('phoneInput').value.trim();if(!u||!pw||!ph){showToast('Please fill in username, phone and password.');return;}if(pw.length<4){showToast('Password must be at least 4 characters.');return;}if(findUser(u)){showToast('This username is already taken. Please choose another one.');return;}// LOCK 1: 1 phone = 1 account
+var newPhone = ph.replace(/\D/g,''); // remove + and space
+for(var k in allUsers){
+  var oldPhone = (allUsers[k].phone||'').replace(/\D/g,'');
+  if(oldPhone && oldPhone === newPhone){
+    showToast('This phone number is already registered to @'+allUsers[k].user+'. Please use another number.');
+    return;
+  }
+}var ref=getRefFromUrl();state={user:u,password:pw,phone:ph||'',balance:0,total:0,ref:0,mining:false,end:0,referrer:ref,taskCount:0,taskEarned:0,lastCheckin:'',lastAdTask:0,lastShare:'',joined:new Date().toLocaleDateString()};if(ref&&ref.toLowerCase()!==u.toLowerCase()){var pend={};try{pend=JSON.parse(localStorage.getItem('jaycoin_pending')||'{}');}catch(e){}var rrk=findUser(ref)||ref;pend[rrk]=(pend[rrk]||0)+50;localStorage.setItem('jaycoin_pending',JSON.stringify(pend));}saveAll();showApp();}
+function fixState(){if(!state)return;if(state.taskCount===undefined){state.taskCount=0;state.taskEarned=0;state.lastCheckin='';state.lastAdTask=0;state.lastShare='';}if(state.total===undefined)state.total=state.balance||0;if(state.ref===undefined)state.ref=0;if(!state.phone)state.phone='';if(!state.joined)state.joined=new Date().toLocaleDateString();}
+function showApp(){fixState();var a=localStorage.getItem('jaycoin_announce');if(a && a.trim()!==''){var n=document.getElementById('noticeBox');n.innerHTML='<marquee scrollamount="2">✨ 📢 '+a+'</marquee>';n.style.display='block';n.style.position='fixed';n.style.top='0';n.style.left='0';n.style.right='0';n.style.zIndex='999';n.style.margin='0';document.body.style.paddingTop='38px';}else{document.getElementById('noticeBox').style.display='none';document.body.style.paddingTop='0px';}document.getElementById('loginBox').style.display='none';document.getElementById('app').classList.remove('hidden');document.getElementById('myUser').innerText=state.user;document.getElementById('refLink').value=getRefLink(state.user);if(Date.now()<boostUntil)document.getElementById('boostText').classList.remove('hidden');render();renderTasks();renderAccount();}
+function showReferrals(){
+let list=[];
+for(let k in allUsers){let u=allUsers[k];if(u.user&&u.referrer&&u.referrer.toLowerCase()==state.user.toLowerCase())list.push(u);}
+let h='<div style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;padding:20px;overflow:auto" onclick="this.remove()"><div style="background:#111827;color:#fff;border-radius:16px;padding:18px;max-width:420px;margin:40px auto" onclick="event.stopPropagation()">';
+h+='<h3>👥 My Referrals ('+list.length+')</h3><p class="small">Bonus earned: <b style="color:#FACC15">'+(list.length*50)+' JC</b> • +50 JC per person</p>';
+if(!list.length)h+='<p class="small">No referral yet oo. Share your link make people join.</p>';
+list.forEach(function(u){h+='<div class="row"><div><b>@'+u.user+'</b><br><span class="small">Joined: '+(u.joined||'-')+'</span></div><b style="color:#FACC15">+50 JC</b></div>';});
+h+='<button class="btn" onclick="this.closest(\'div[style*=fixed]\').remove()">Close</button></div></div>';
+document.body.insertAdjacentHTML('beforeend',h);
+}
+function renderBoard(){
+var l=[];for(var k in allUsers){if(allUsers[k].user)l.push(allUsers[k]);}
+l.sort(function(a,b){return b.balance-a.balance;});
+var h='';for(var i=0;i<l.length&&i<10;i++){var p=l[i];var me=state&&p.user==state.user;h+='<div class="row"><div><b>'+(['💎','🥇','🥉'][i]||(i+1)+'. ')+p.user+(me?' (You)':'')+'</b></div><b>'+p.balance.toFixed(2)+' JC</b></div>';}
+document.getElementById('boardList').innerHTML=h||'No miners yet';
+if(state)document.getElementById('myRank').innerText='Your balance: '+state.balance.toFixed(2)+' JC';
+}
+function showTab(t){['mineTab','tasksTab','boardTab','accountTab','sendTab'].forEach(function(id){document.getElementById(id).classList.add('hidden');});['tMine','tTask','tBoard','tAcc','tSend'].forEach(function(id){document.getElementById(id).classList.remove('tabA');});if(t==='mine'){document.getElementById('mineTab').classList.remove('hidden');document.getElementById('tMine').classList.add('tabA');}if(t==='tasks'){document.getElementById('tasksTab').classList.remove('hidden');document.getElementById('tTask').classList.add('tabA');renderTasks();}if(t==='board'){document.getElementById('boardTab').classList.remove('hidden');document.getElementById('tBoard').classList.add('tabA');renderBoard();}if(t==='account'){document.getElementById('accountTab').classList.remove('hidden');document.getElementById('tAcc').classList.add('tabA');renderAccount();}if(t==='send'){document.getElementById('sendTab').classList.remove('hidden');document.getElementById('tSend').classList.add('tabA');updateSendUI();}}
+function todayStr(){return new Date().toDateString();}
+function showRewardAd(callback){
+  var sec=20;
+  var o=document.createElement('div');
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;font-family:Arial,sans-serif;';
+  o.innerHTML='<div style="font-size:22px;font-weight:900;">Watching Ad...</div><div id="adTimer" style="font-size:64px;font-weight:900;color:#FFD700;margin:15px;">20</div><div style="opacity:.8;">Please wait, your reward is loading...</div>';
+  document.body.appendChild(o);
+  var timer=setInterval(function(){sec--;var el=document.getElementById('adTimer');if(el)el.textContent=sec;if(sec<=0){clearInterval(timer);o.remove();callback();}},1000);
+}
+function myCheckin(){if(state.lastCheckin===todayStr()){alert('You have already checked in today! Come back at 12 AM');return;}showRewardAd(function(){state.lastCheckin=todayStr();state.balance+=50;state.total+=50;state.taskCount++;state.taskEarned+=50;saveAll();renderTasks();alert('+50 JC Daily!');});}
+function myAdTask(){var now=Date.now();if(now<(state.adCooldownUntil||0)){alert('Wait '+Math.ceil(((state.adCooldownUntil)-now)/60000)+' mins');return;}showRewardAd(function(){state.adCount=(state.adCount||0)+1;state.balance+=50;state.total+=50;state.taskCount++;state.taskEarned+=50;if(state.adCount>=5){state.adCount=0;state.adCooldownUntil=Date.now()+3*60*60*1000;alert('+50 JC! Done 5/5. Come back after 3 hours');}else{alert('+50 JC Ad! '+state.adCount+'/5');}saveAll();renderTasks();});}
+function myShare(){if(state.lastShare===todayStr()){alert('You have already shared today!');return;}var link=getRefLink(state.user);if(navigator.clipboard)navigator.clipboard.writeText('Mine JayCoin FREE! '+link);state.lastShare=todayStr();state.balance+=50;state.total+=50;state.taskCount++;state.taskEarned+=50;saveAll();renderTasks();alert('Link copied & +50 JC!');}
+function myBoost(){showRewardAd(function(){boostUntil=Date.now()+60*60*1000;localStorage.setItem('jaycoin_boost',boostUntil);document.getElementById('boostText').classList.remove('hidden');alert('Boost 5x for 1hr!');});}
+function renderTasks(){if(!state)return;document.getElementById('taskCount').innerText=state.taskCount||0;document.getElementById('checkinStatus').innerText=state.lastCheckin===todayStr()?'Done today ✅':'Available today!';var left=(state.adCooldownUntil||0)-Date.now();document.getElementById('adTaskStatus').innerText=left>0?'Wait '+Math.ceil(left/60000)+' mins':'Ready! '+(state.adCount||0)+'/5';}function needDP(){
+  var user = document.getElementById('myUser') ? document.getElementById('myUser').textContent : 'guest';
+  var saved = localStorage.getItem('jaycoin_dp_' + user);
+  if(!saved){
+    alert('⚠️ ADD YOUR DP FIRST!\n\nTap your profile photo for top to add DP.\n\nRULES:\n✅ Must be YOUR REAL FACE\n❌ No glasses\n❌ No mask\n❌ No face cover\n\nDP is compulsory for account recovery.');
+    return false;
+  }
+  return true;
+}
+function myMine(){if(!needDP())return;if(state.mining)return;state.mining=true;state.end=Date.now()
++4*60*60*1000;saveAll();}
+function myClaim(){if(!needDP())return;if(!state.mining)return;var left=state.end-Date.now();if(left>0){alert('Not yet! Wait '+Math.floor(left/60000)+' mins');return;}showRewardAd(function(){var earn=50;state.balance+=earn;state.total+=earn;state.mining=false;alert('You claimed '+earn.toFixed(2)+' JC!');saveAll();});}
+function myCopy(){var v=document.getElementById('refLink').value;if(navigator.clipboard)navigator.clipboard.writeText(v);alert('Link copied! '+v);}
+function updatePhone(){var p=document.getElementById('newPhone').value.trim();if(!p||p.length<10){alert('Enter correct phone 10+ digits');return;}state.phone=p;saveAll();alert('Phone saved: '+p);}
+function changePass(){var np=document.getElementById('newPass').value;if(!np||np.length<4){alert('New password must be 4+ chars');return;}state.password=np;saveAll();document.getElementById('newPass').value='';alert('Password changed! Use new password next login.');}
+async function toggleNotif(){
+notifOn=!notifOn;
+localStorage.setItem('jaycoin_notif',notifOn?'1':'0');
+if(notifOn&&'Notification' in window){
+let p=await Notification.requestPermission();
+if(p!=='granted')alert('Please allow notifications in Chrome settings.')
+else new Notification('🔔 JayCoin Reminder ON',{body:'We will remind you when mining is complete.'});
+}
+renderAccount();
+}
+setInterval(function(){
+if(!notifOn||!state||!state.mining)return;
+if(Date.now()>=state.end&&!state._reminded){
+state._reminded=true;
+if('Notification' in window&&Notification.permission=='granted')new Notification('⛏️ Mining Complete!',{body:'Come and claim your 50 JC.'})
+if(navigator.vibrate)navigator.vibrate([200,100,200]);
+}
+if(Date.now()<state.end)state._reminded=false;
+},5000);
+function deleteAccount(){
+  window._pendingDelete = true;var m=document.getElementById('sendModal');
+var dp=localStorage.getItem('jaycoin_dp_'+state.user)||state.dp||'';
+m.firstElementChild.children[0].innerHTML=dp?'<img src="'+dp+'" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #ef4444">':'🗑️';
+m.firstElementChild.children[1].textContent='Delete Account?';
+var btn=m.querySelectorAll('button')[1];
+btn.textContent='Yes, Delete';
+btn.style.background='#ef4444';
+btn.style.color='#fff';
+document.getElementById('sendModalText').textContent = 'Delete your account ' + state.user + '? Balance: ' + state.balance.toFixed(2) + ' JC will be lost. This action cannot be undone.';
+  document.getElementById('sendModal').style.display = 'flex';
+  return;
+}
+function renderAccount(){if(!state)return;document.getElementById('accUser').innerText=state.user;document.getElementById('accPhone').innerText=state.phone||'Not set';document.getElementById('accBal').innerText=state.balance.toFixed(2)+' JC';document.getElementById('accTotal').innerText=state.total.toFixed(0)+' JC';document.getElementById('accRef').innerText=state.ref;document.getElementById('accJoined').innerText=state.joined||'-';document.getElementById('accReferrer').innerText=state.referrer||'None';document.getElementById('accLink').innerText=getRefLink(state.user);document.getElementById('newPhone').value=state.phone||'';var ns=document.getElementById('notifState');if(ns)ns.innerText=notifOn?'ON':'OFF';}
+function myLogout(){localStorage.setItem('jaycoin_current','');location.reload();}
+// FORCE HIDE HOME IF NO USER - USE HIDDEN CLASS
+setInterval(function(){
+  if(!localStorage.getItem('jaycoin_current')){
+    var app = document.getElementById('app');
+    var box = document.getElementById('loginBox');
+    if(app) app.classList.add('hidden');
+    if(box){ box.style.display = 'block'; box.classList.remove('hidden'); }
+  }
+}, 500);
+function render(){if(!state)return;document.getElementById('balance').innerText=state.balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});document.getElementById('refCount').innerText=state.ref;document.getElementById('totalMined').innerText=state.total.toFixed(0);}
+setInterval(function(){if(!state)return;var left=state.end-Date.now();var coin=document.getElementById('coin');var timer=document.getElementById('timer');var prog=document.getElementById('prog');var claimBtn=document.getElementById('claimBtn');var mineBtn=document.getElementById('mineBtn');if(!coin)return;if(state.mining&&left>0){coin.classList.add('mining');coin.innerText='⛏️';var h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);timer.innerText=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');var total=4*60*60*1000;var elapsed=1-(left/total);if(elapsed<0)elapsed=0;if(elapsed>1)elapsed=1;prog.style.width=(elapsed*100).toFixed(2)+'%';document.getElementById('sessionEarn').innerText=(elapsed*10).toFixed(2);document.getElementById('statusText').innerText='Mining... Claim when timer reach 00:00:00';if(claimBtn)claimBtn.disabled=true; claimBtn.style.background='grey';if(mineBtn){mineBtn.innerText='MINING...';mineBtn.disabled=true;}}else if(state.mining&&left<=0){coin.classList.remove('mining');coin.innerText='J';timer.innerText='00:00:00';prog.style.width='100%';document.getElementById('statusText').innerText='Ready to Claim!';if(claimBtn)claimBtn.disabled=false;if(mineBtn)mineBtn.disabled=true;}else{coin.classList.remove('mining');coin.innerText='J';timer.innerText='04:00:00';prog.style.width='0%';document.getElementById('statusText').innerText='Ready to Mine';if(claimBtn)claimBtn.disabled=true;
+claimBtn.style.background='grey';;{mineBtn.disabled=false;mineBtn.innerText='▶ START MINING';}}},1000);
+var cur=localStorage.getItem('jaycoin_current')||'';if(cur&&allUsers[cur]){state=allUsers[cur];showApp();}
+</script></body><!-- FIREBASE - PASTE ONCE BEFORE </body> -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDMvvjkcaT3jKHplRGhxnDBt8RbHXITQsw",
+  authDomain: "jay-coin.firebaseapp.com",
+  projectId: "jay-coin",
+  storageBucket: "jay-coin.firebasestorage.app",
+  messagingSenderId: "765148208857",
+  appId: "1:765148208857:web:57c7ce579e14a8d93328c8"
+};
+firebase.initializeApp(firebaseConfig);
+var FBDB = firebase.firestore();firebase.auth().signInAnonymously().catch(function(e){ console.log("Auth error", e); });
+
+var _oldSaveAll = saveAll;
+saveAll = function(){
+  _oldSaveAll();
+  if(state){
+    FBDB.collection("users").doc(state.user.toLowerCase()).set(JSON.parse(JSON.stringify(state))).catch(function(e){});
+  }
+};
+
+function fbLoadAll(){
+  FBDB.collection("users").get().then(function(snap){
+    snap.forEach(function(doc){
+      var u = doc.data();
+      if(u && u.user) allUsers[u.user] = u;
+    });
+    localStorage.setItem('jaycoin_users', JSON.stringify(allUsers));
+    if(state && allUsers[state.user]){ state = allUsers[state.user]; }
+    render(); renderAccount(); renderBoard();
+  }).catch(function(e){});
+}
+fbLoadAll();
+let sendingOpen=true;function isAdmin(){let u=(state.user||'').toLowerCase();return u.includes('jay')||u.includes('sidi')||u.includes('admin');}function updateSendUI(){sendingOpen=true;let s=document.getElementById('sendStatus');let f=document.getElementById('sendForm');let a=document.getElementById('adminBox');let b=document.getElementById('toggleBtn');if(!s)return;if(sendingOpen){s.textContent='🟢 Sending is OPEN! You can send JC now.';if(f)f.classList.remove('hidden');}else{s.textContent='🔒 Sending is LOCKED. Wait for Admin notification.';if(f)f.classList.add('hidden');}if(isAdmin()&&a){a.classList.remove('hidden');if(b)b.textContent=sendingOpen?'⏹ STOP SENDING':'▶ START SENDING';}}}}function toggleSending(){sendingOpen=!sendingOpen;localStorage.setItem('sendingOpen',sendingOpen?'1':'0');updateSendUI();}
+function mySend(){if(!sendingOpen){alert('Sending is LOCKED');return;}let to=document.getElementById('sendTo').value.trim();let amt=parseFloat(document.getElementById('sendAmt').value);if(!to||!amt||amt<=0){alert('Enter username and amount');return;}
+if(amt>state.balance){alert('Not enough JC');return;}
+if(!allUsers[to]){alert('❌ User no exist!\n\n@'+to+' is not for JayCoin.\nCheck spelling well.');return;}
+state.balance-=amt;
+allUsers[to].balance+=amt;if(typeof saveAll==='function')saveAll();}if(typeof save==='function')save();if(typeof updateUI==='function')updateUI();updateSendUI();alert('Sent '+amt+' JC to '+to);document.getElementById('sendAmt').value='';}</script><script>
+sendingOpen=true;
+</script><script>
+// --- AUTO HISTORY - logs every balance increase ---
+let _lastBal={};
+for(let u in allUsers){_lastBal[u]=allUsers[u].balance||0;}
+if(!state.history) state.history=[];
+
+function logRecv(user,amt,from){
+  if(!allUsers[user]) return;
+  if(!allUsers[user].history) allUsers[user].history=[];
+  // avoid double-log if mySend already added am just now
+  let h=allUsers[user].history;
+  if(h.length>0 && h[h.length-1].amt===amt && h[h.length-1].type==='received' && Date.now()-(h[h.length-1]._t||0)<2000) return;
+  h.push({type:'received',other:from,amt:amt,date:new Date().toLocaleString(),_t:Date.now()});
+}
+
+let _origSaveAll=saveAll;
+saveAll=function(){
+  // check who balance increase since last save
+  for(let u in allUsers){
+    let nowBal=allUsers[u].balance||0;
+    let oldBal=_lastBal[u]||0;
+    if(nowBal>oldBal){
+      let diff=nowBal-oldBal;
+      let from=(u===state.user?'Mining / Admin':'Admin');
+      // if na receiver from send, mySend don already log am, so skip if last entry match
+      let h=allUsers[u].history||[];
+      let last=h[h.length-1];
+      if(last && last.other && last.other.includes('Task')){ /* Task already logged, do not add Mining / Admin */ }
+else if(!(last && last.amt===diff && last.type==='received' && Date.now()-(last._t||0)<5000)){
+  logRecv(u,diff,from);
+}
+    }
+    _lastBal[u]=nowBal;
+  }
+  // also update current user last balance
+  _lastBal[state.user]=state.balance;
+  _origSaveAll();
+};
+
+</script><script>
+function mySend(){
+  let to=document.getElementById('sendTo').value.trim();
+  let amt=parseFloat(document.getElementById('sendAmt').value);
+  if(!to||!amt||amt<=0){alert('Enter username and amount');return;}
+  if(amt>state.balance){alert('Not enough JC');return;}
+  let date=new Date().toLocaleString();
+  window._pendingTo = to; window._pendingAmt = amt;
+document.getElementById('sendModalText').textContent = 'Send ' + amt + ' JC to ' + to + '?';
+document.getElementById('sendModal').style.display = 'flex';
+return;
+  if(!state.history) state.history=[];
+  state.history.push({type:'sent',other:to,amt:amt,date:date});
+  if(!allUsers[to]) allUsers[to]={balance:0,ref:'',history:[]};
+  if(!allUsers[to].history) allUsers[to].history=[];
+  allUsers[to].balance=(allUsers[to].balance||0)+amt;
+  allUsers[to].history.push({type:'received',other:state.user,amt:amt,date:date});
+  // admin-add auto-log: if saveAll increases any other user, log am too
+  if(typeof saveAll==='function') saveAll();
+  renderHistory();
+  alert('Sent '+amt+' JC to '+to);
+}
+
+// also auto-log admin add / mining for current user
+if(!window._histPatched){
+  window._histPatched=true;
+  let _last=state.balance;
+  let _orig=saveAll;
+  saveAll=function(){
+    let before=_last;
+    _orig();
+    if(state.balance>before){
+      let diff=state.balance-before;
+      let h=state.history||[];
+      let last=h[h.length-1];
+      // if last entry no be this same increase, log am as Admin/Mining
+      if(!(last && last.amt===diff && last.type==='received')){
+        h.push({type:'received',other:'Admin / Mining',amt:diff,date:new Date().toLocaleString()});
+        _orig();
+      }
+    }
+    _last=state.balance;
+    renderHistory();
+  };
+}
+renderHistory();
+setTimeout(renderHistory,500);
+</script><script>
+// --- POLLING HISTORY - catches Admin add from any function ---
+if(!window._pollHist){
+  window._pollHist=true;
+  let _lastPoll=state.balance;
+  setInterval(()=>{
+    if(!state) return;
+    if(!state.history) state.history=[];
+    if(state.balance>_lastPoll){
+      let diff=Math.round((state.balance-_lastPoll)*100)/100;
+      let h=state.history;
+      let last=h[h.length-1];
+      // avoid double-log if last entry na same amount just now
+      if(!(last && last.amt===diff && last.type==='received' && Date.now()-new Date(last.date).getTime()<10000)){
+        h.push({type:'received',other:'Admin',amt:diff,date:new Date().toLocaleString()});
+        if(typeof saveAll==='function') saveAll();
+      }
+      if(typeof renderHistory==='function') renderHistory();
+    }
+    _lastPoll=state.balance;
+  },2000);
+}
+</script><script>
+// --- FRESH + AUTO-SHOW HISTORY AFTER LOGIN ---
+function renderHistory(){
+  let box=document.getElementById('historyBox');
+  if(!box){
+    let el=document.getElementById('sendTo');
+    if(!el) return;
+    box=document.createElement('div');
+    box.id='historyBox';
+    box.style.marginTop='16px';
+    el.closest('div').parentElement.appendChild(box);
+  }
+  let h=state.history||[];
+  if(h.length===0){box.innerHTML='<h3>📜 History</h3><p style="opacity:.6">No transactions yet</p>';return;}
+  box.innerHTML='<h3>📜 History</h3>'+[...h].reverse().slice(0,30).map(x=>{
+    let isOut=x.type==='sent';
+let label=(x.other||x.from||x.name||'Task');
+if(label.includes('follow_yt')) label='Task: Follow YouTube';
+if(label.includes('follow_whatsapp')) label='Task: Follow WhatsApp';
+if(label.includes('follow_tiktok')) label='Task: Follow TikTok';
+if(label.includes('follow_tg')) label='Task: Follow Telegram';
+    return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333"><span>'+(isOut?'⬆️ Sent to ':'⬇️ Received from ')+label+'</span><span style="color:'+(isOut?'#ff6b6b':'#4ade80')+'">'+(isOut?'-':'+')+x.amt+' JC</span><span style="opacity:.5;font-size:11px">'+x.date+'</span></div>';
+  }).join('');
+}
+
+// hook render() so history re-appears after login / after any render
+if(!window._renderHooked && typeof render==='function'){
+  window._renderHooked=true;
+  let _origRender=render;
+  render=function(){ _origRender(); setTimeout(renderHistory,100); };
+}
+
+// also check every 2s if box disappear, bring am back
+// setInterval(renderHistory,2000);
+renderHistory();
+</script><script>
+// --- KEEP ONLY CORRECT SENDER, DROP ADMIN DUPLICATE ---
+function dedupe2(){
+  if(!state || !state.history) return;
+  let seen={};
+  let clean=[];
+  for(let x of [...state.history].reverse()){
+    let d=(x.date||'').replace(/:\d{2}$/,'');
+    let key=x.type+'|'+x.amt+'|'+d;
+    if(!seen[key]){
+      seen[key]=true;
+      clean.unshift(x);
+    } else {
+      // if we already have Admin version, replace it with real sender version
+      let idx=clean.findIndex(c=>(c.date||'').replace(/:\d{2}$/,'')===d && c.amt===x.amt && c.type===x.type);
+      if(idx>=0 && clean[idx].other==='Admin' && x.other!=='Admin'){
+        clean[idx]=x;
+      }
+    }
+  } 
+  if(clean.length!==state.history.length){
+    state.history=clean;
+    if(typeof saveAll==='function') saveAll();
+  }
+  if(typeof renderHistory==='function') renderHistory();
+}
+dedupe2();
+setInterval(dedupe2,3000);
+</script><script>
+function mySend(){
+  // respect Admin Stop Sending switch
+  if(typeof sendingOpen!=='undefined' && !sendingOpen){
+    alert('Sending is locked by Admin');
+    return;
+  }
+  let to=document.getElementById('sendTo').value.trim();
+  let amt=parseFloat(document.getElementById('sendAmt').value);
+  if(!to||!amt||amt<=0){alert('Enter username and amount');return;}
+  if(amt>state.balance){alert('Not enough JC');return;}
+  let date=new Date().toLocaleString();
+window._pendingTo = to; window._pendingAmt = amt;window._pendingDelete=false;
+var m=document.getElementById('sendModal');
+var dp=localStorage.getItem('jaycoin_dp_'+to)||(allUsers[to]&&allUsers[to].dp)||'';
+m.firstElementChild.children[0].innerHTML=dp?'<img src="'+dp+'" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #000">':'👤';
+m.firstElementChild.children[1].textContent='Confirm Send';
+var btn=m.querySelectorAll('button')[1];
+btn.textContent='Yes, Send';
+btn.style.background='#000';
+btn.style.color='#FFD700';
+document.getElementById('sendModalText').textContent = 'Send ' + amt + ' JC to ' + to + '?';
+document.getElementById('sendModal').style.display = 'flex';
+return;
+state.balance-=amt;
+  if(!state.history) state.history=[];
+  state.history.push({type:'sent',other:to,amt:amt,date:date});
+  if(!allUsers[to]) allUsers[to]={balance:0,ref:'',history:[]};
+  if(!allUsers[to].history) allUsers[to].history=[];
+  allUsers[to].balance=(allUsers[to].balance||0)+amt;
+  allUsers[to].history.push({type:'received',other:state.user,amt:amt,date:date});
+  if(typeof saveAll==='function') saveAll();
+  if(typeof renderHistory==='function') renderHistory();
+  alert('Sent '+amt+' JC to '+to);
+}
+</script><script>
+// --- SYNC SENDING LOCK FROM ADMIN ---
+function syncSending(){
+  let v=localStorage.getItem('sendingOpen');
+  if(v===null) return;
+  sendingOpen=(v==='1');
+  if(typeof updateSendUI==='function') updateSendUI();
+  // also update the Send page text if e dey there
+  let el=document.querySelector('#sendState, #sendStatus');
+  if(el) el.textContent=sendingOpen?'🟢 Sending is OPEN! You can send JC now.':'🔒 Sending is LOCKED';
+}
+syncSending();
+setInterval(syncSending,2000);
+</script><script>
+// --- FOLLOW TASKS INSIDE TASKS TAB - 50 JC each, once ---
+let followTasks=[
+  {id:'follow_whatsapp', name:'Follow on whatsapp', url:'https://whatsapp.com/channel/0029Vb5oLDNKwqSMseRibu2C'},
+  {id:'follow_tiktok', name:'Follow on TikTok', url:'https://tiktok.com/@jaycoin_'},
+  {id:'follow_tg', name:'Join Telegram', url:'https://t.me/JayCoin_Channel'},
+  {id:'follow_yt', name:'Subscribe on YouTube', url:'https://youtube.com/@Jay_Coin'},
+];
+if(!state.doneTasks) state.doneTasks=[];
+if(!state.followClicked) state.followClicked=[];
+
+</script><script>
+// --- FOLLOW TASKS FIXED ANCHOR ---
+if(!state.doneTasks) state.doneTasks=[];
+if(!state.followClicked) state.followClicked=[];
+
+function renderFollowTasks(){
+  let box=document.getElementById('followTasksBox');
+  if(!box){
+    let anchor=null;
+    let all=document.querySelectorAll('div, p, span, b');
+    for(let e of all){ if(e.textContent && e.textContent.includes('Daily Check-in') && e.children.length===0){ anchor=e; break; } }
+    if(!anchor) return;
+    let card=anchor;
+    for(let i=0;i<5;i++){ if(card.parentElement) card=card.parentElement; }
+    box=document.createElement('div');
+    box.id='followTasksBox';
+    box.style.marginTop='12px';
+  }
+  box.innerHTML='<h3 style="padding:0 8px">👥 Follow Tasks - 50 JC each</h3>'+followTasks.map(t=>{
+    let done=state.doneTasks.includes(t.id);
+    let clicked=state.followClicked.includes(t.id);
+    if(done) return '<div style="display:flex;justify-content:space-between;padding:12px;background:#111827;border-radius:12px;margin:6px 0;opacity:.6"><span>✅ '+t.name+'</span><span style="color:#4ade80">+50 JC Done</span></div>';
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:#111827;border-radius:12px;margin:6px 0"><span>'+t.name+'</span><span><button onclick="openFollow(\''+t.id+'\',\''+t.url+'\')" style="padding:8px 10px;border:0;border-radius:8px;background:#334155;color:#fff;font-weight:900;margin-right:6px">Follow</button><button onclick="claimFollow(\''+t.id+'\')" '+(clicked?'':'disabled')+' style="padding:8px 10px;border:0;border-radius:8px;background:'+(clicked?'#22c55e':'#555')+';color:#fff;font-weight:900">Claim +50 JC</button></span></div>';
+  }).join('');
+}
+function openFollow(id,url){
+  window.open(url,'_blank');
+  if(!state.followClicked.includes(id)) state.followClicked.push(id);
+  if(typeof saveAll==='function') saveAll();
+  renderFollowTasks();
+  alert('Follow / Join am, then tap Claim +50 JC');
+}
+function claimFollow(id){
+  if(state.doneTasks.includes(id)){alert('You don claim this before');return;}
+  if(!state.followClicked.includes(id)){alert('Tap Follow first');return;}
+  let t=followTasks.find(x=>x.id===id);
+  state.balance+=50;
+  state.doneTasks.push(id);
+  if(!state.history) state.history=[];
+  state.history.push({type:'received',other:'Task: '+t.name,amt:50,date:new Date().toLocaleString()});
+  if(typeof saveAll==='function') saveAll();
+  renderFollowTasks();
+  if(typeof renderHistory==='function') renderHistory();
+  alert('✅ +50 JC! You follow '+t.name);
+}
+renderFollowTasks();
+setInterval(renderFollowTasks,2000);
+</script><script>
+if(!state.doneTasks) state.doneTasks=[];
+if(!state.followClicked) state.followClicked=[];
+function openFollow(id,url){
+  window.open(url,'_blank');
+  if(!state.followClicked.includes(id)) state.followClicked.push(id);
+  if(typeof saveAll==='function') saveAll();
+  updateFollowUI();
+  alert('Follow / Join am, then tap Claim +50');
+}
+function claimFollow(id){
+  if(state.doneTasks.includes(id)){alert('You don claim this before');return;}
+  if(!state.followClicked.includes(id)){alert('Tap Follow first');return;}
+  state.balance+=50;
+  state.doneTasks.push(id);
+  if(!state.history) state.history=[];
+  state.history.push({type:'received',other:'Task: Follow '+id,amt:50,date:new Date().toLocaleString()});
+  if(typeof saveAll==='function') saveAll();
+  updateFollowUI();
+  if(typeof renderHistory==='function') renderHistory();
+  alert('✅ +50 JC!');
+}
+function updateFollowUI(){
+  let ids=['follow_ig','follow_tiktok','follow_tg','sub_yt'];
+  ids.forEach(id=>{
+    let b=document.getElementById('claim_'+id);
+    if(!b) return;
+    if(state.doneTasks.includes(id)){ b.textContent='✅ Done'; b.disabled=true; b.style.opacity='.6'; }
+    else if(state.followClicked.includes(id)){ b.disabled=false; b.style.opacity='1'; }
+    else { b.disabled=true; b.style.opacity='.6'; }
+  });
+}
+// setInterval(updateFollowUI,1000);
+</script><script>
+if(!state.doneTasks) state.doneTasks=[];
+if(!state.followClicked) state.followClicked=[];
+try{
+  let savedFollow = localStorage.getItem('jay_followClicked');
+  if(savedFollow) state.followClicked = JSON.parse(savedFollow);
+  let savedFollowTime = localStorage.getItem('jay_followTime');
+  if(savedFollowTime) window.followTime = JSON.parse(savedFollowTime);
+}catch(e){}
+if(!window.followTime) window.followTime={};
+
+function openFollow(id,url){
+  window.open(url,'_blank');
+  if(!state.followClicked.includes(id)) state.followClicked.push(id);
+  window.followTime[id]=Date.now();
+  localStorage.setItem('jay_followClicked', JSON.stringify(state.followClicked));
+  localStorage.setItem('jay_followTime', JSON.stringify(window.followTime));
+  if(typeof saveAll==='function') saveAll();
+  updateFollowUI();
+  alert('Follow / Join am for real, wait 10 seconds, then tap Claim +50');
+}
+function claimFollow(id){
+  if(state.doneTasks.includes(id)){alert('You don claim this before');return;}
+  if(!state.followClicked.includes(id)){alert('Tap Follow first');return;}
+  let waited = Date.now() - (window.followTime[id]||0);
+  if(waited < 10000){alert('Wait ' + Math.ceil((10000-waited)/1000) + ' seconds more, go follow first');return;}
+  state.balance+=50;
+  state.doneTasks.push(id);
+  if(!state.history) state.history=[];
+let names={'follow_whatsapp':'WhatsApp','follow_tiktok':'TikTok','follow_tg':'Telegram','follow_yt':'YouTube'};
+state.history.push({type:'received',other:'Task: Follow '+(names[id]||id),amt:50,date:new Date().toLocaleString()});
+  if(typeof saveAll==='function') saveAll();
+  updateFollowUI();
+  if(typeof renderHistory==='function') renderHistory();
+  alert('✅ +50 JC! Thanks for following!');
+}
+function updateFollowUI(){
+  let ids=['follow_whatsapp','follow_tiktok','follow_tg','follow_yt'];
+  ids.forEach(id=>{
+    let b=document.getElementById('claim_'+id);
+    if(!b) return;
+    if(state.doneTasks.includes(id)){ b.textContent='✅ Done'; b.disabled=true; b.style.opacity='.6'; }
+    else if(state.followClicked.includes(id) && (Date.now() - (window.followTime[id]||0) >= 10000)){ b.disabled=false; b.style.opacity='1'; b.textContent='Claim +50'; }
+    else { b.disabled=true; b.style.opacity='.6'; b.textContent='Claim +50 ; }
+  });
+}
+// setInterval(updateFollowUI,1000);
+</script><script>function openFollow(id,url){
+  window.open(url,'_blank');
+  if(!state.followClicked.includes(id)) state.followClicked.push(id);
+window.followTime=window.followTime||{};
+window.followTime[id]=Date.now();
+  if(typeof saveAll==='function') saveAll();
+  try{ localStorage.setItem('jay_followClicked', JSON.stringify(state.followClicked)); }catch(e){}
+  updateFollowUI();
+  alert('Follow / Join / Subscribe, then come back and tap Claim +50');
+}
+function claimFollow(id){
+  if(state.doneTasks.includes(id)){ alert('You don claim this before'); return; }
+  if(!state.followClicked.includes(id)){ alert('Tap Follow first'); return; }
+window.followTime=window.followTime||{};
+  let waited = Date.now() - (window.followTime[id]||0);
+  if(waited < 10000){ alert('Wait ' + Math.ceil((10000-waited)/1000) + ' seconds more, go follow first'); return; }
+  state.balance+=50;
+  state.doneTasks.push(id);
+  if(!state.history) state.history=[];
+  let names={'follow_whatsapp':'WhatsApp','follow_tiktok':'TikTok','follow_tg':'Telegram','follow_yt':'YouTube'};
+  state.history.push({type:'received',other:'Task: Follow '+(names[id]||id),amt:50,date:new Date().toLocaleString()});
+  if(typeof saveAll==='function') saveAll();
+  updateFollowUI();
+  if(typeof renderHistory==='function') renderHistory();
+  alert('✅ +50 JC!');
+}
+function updateFollowUI(){
+  let ids=['follow_whatsapp','follow_tiktok','follow_tg','follow_yt'];
+  ids.forEach(id=>{
+    let b=document.getElementById('claim_'+id);
+    if(!b) return;
+    if(state.doneTasks.includes(id)){ b.textContent='✅ Done'; b.disabled=true; b.style.opacity='.6'; }
+        else if(state.followClicked.includes(id)){ b.textContent='Claim +50'; b.disabled=false; b.style.opacity='1'; }
+    else { b.textContent='🔒 Follow First'; b.disabled=true; b.style.opacity='.6'; }
+  });
+}
+updateFollowUI();</script><script>
+// SAVE HISTORY SO E NO CLEAR AGAIN
+let _oldSave = saveAll;
+saveAll = function(){
+  try{ localStorage.setItem('jay_history', JSON.stringify(state.history||[])); }catch(e){}
+  _oldSave();
+};
+try{
+  let h = localStorage.getItem('jay_history');
+  if(h){ state.history = JSON.parse(h); }
+}catch(e){}
+renderHistory();
+checkMaint();
+function checkMaint(){
+  let m = localStorage.getItem('jc_maint');
+  let o = document.getElementById('maintOverlay');
+  if(!o) return;
+  if(m === '1'){ o.style.display = 'flex'; } else { o.style.display = 'none'; }
+}function showToast(msg){
+  let t = document.getElementById('toastBox');
+  if(!t){
+    t = document.createElement('div');
+    t.id = 'toastBox';
+    t.style.cssText = 'position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#111827;color:white;border:1px solid #facc15;padding:12px 18px;border-radius:14px;z-index:10000;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90%;text-align:center';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>{ t.style.display='none'; }, 2500);
+}
+window.alert = function(msg){ showToast(msg); };</script><script>if(!document.getElementById('sendModal')){
+  let m = document.createElement('div');
+  m.id = 'sendModal';
+  m.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;align-items:center;justify-content:center;padding:20px';
+  m.innerHTML = '<div style="background:linear-gradient(180deg,#FFD700,#FF8C00);border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center"><div style="font-size:48px">💸</div><div style="font-size:20px;font-weight:900;color:#000;margin:8px 0 4px">Confirm Send</div><div id="sendModalText" style="color:#222;font-size:16px;font-weight:600;margin-bottom:20px"></div><div style="display:flex;gap:10px"><button onclick="closeSendModal()" style="flex:1;padding:13px;border-radius:14px;border:2px solid #000;background:#fff;color:#000;font-weight:800">Cancel</button><button onclick="doSend()" style="flex:1;padding:13px;border-radius:14px;border:0;background:#000;color:#FFD700;font-weight:900">Yes, Send</button></div></div>';
+  document.body.appendChild(m);
+}
+function closeSendModal(){ document.getElementById('sendModal').style.display='none'; }
+function doSend(){
+  document.getElementById('sendModal').style.display='none';
+  if(window._pendingDelete){
+    window._pendingDelete = false;
+    let allUsers = JSON.parse(localStorage.getItem('jaycoin_users') || '{}');
+    delete allUsers[state.user];
+    localStorage.setItem('jaycoin_users', JSON.stringify(allUsers));
+    localStorage.setItem('jaycoin_current','');
+     location.reload(); return;
+}
+let allUsers = JSON.parse(localStorage.getItem('jaycoin_users') || '{}');
+let to = window._pendingTo, amt = window._pendingAmt;
+  let date = new Date().toLocaleString();
+  if(!allUsers[state.user]) allUsers[state.user] = {pass:'', balance:0, history:[]};
+  if(!allUsers[to]) allUsers[to] = {pass:'', balance:0, history:[]};
+  allUsers[state.user].balance -= amt;
+  allUsers[to].balance += amt;
+  allUsers[state.user].history = allUsers[state.user].history || [];
+  allUsers[to].history = allUsers[to].history || [];
+  allUsers[state.user].history.push({type:'sent', other:to, amt:amt, date:date});
+  allUsers[to].history.push({type:'received', other:state.user, amt:amt, date:date});
+  localStorage.setItem('jaycoin_users',
+JSON.stringify(allUsers));
+  state.balance =
+allUsers[state.user].balance;
+  state.history = allUsers[state.user].history;
+  render(); renderHistory();
+  alert('Sent ' + amt + ' JC to ' + to);
+}if(!document.getElementById('sendModal')){
+  let m = document.createElement('div');
+  m.id = 'sendModal';
+  m.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;align-items:center;justify-content:center;padding:20px';
+  m.innerHTML = '<div style="background:linear-gradient(180deg,#FFD700,#FF8C00);border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center"><div style="font-size:48px">💸</div><div style="font-size:20px;font-weight:900;color:#000;margin:8px 0 4px">Confirm Send</div><div id="sendModalText" style="color:#222;font-size:16px;font-weight:600;margin-bottom:20px"></div><div style="display:flex;gap:10px"><button onclick="closeSendModal()" style="flex:1;padding:13px;border-radius:14px;border:2px solid #000;background:#fff;color:#000;font-weight:800">Cancel</button><button onclick="doSend()" style="flex:1;padding:13px;border-radius:14px;border:0;background:#000;color:#FFD700;font-weight:900">Yes, Send</button></div></div>';
+  document.body.appendChild(m);
+}
+function closeSendModal(){ document.getElementById('sendModal').style.display='none'; }</script><script>
+setInterval(()=>{
+  document.querySelectorAll('h3,h4').forEach(e=>{
+    if(e.textContent.includes('History')) e.style.display='none';
+  });
+  let b=document.getElementById('historyBox');
+  if(b) b.style.display='none';
+  let b2=document.getElementById('historyList');
+  if(b2) b2.style.display='none';
+},500);
+</script><script>
+// --- JAYCOIN OPAY-STYLE RECEIPT ---
+function showReceipt(to, amt, date){
+  let ref = 'JC' + Date.now().toString().slice(-8);
+  window._lastReceipt = {to:to, amt:amt, date:date, ref:ref};
+  window._lastReceiptText = 'JayCoin Receipt\nFrom: @' + state.user + '\nTo: @' + to + '\nAmount: ' + amt + ' JC\nDate: ' + date + '\nRef: ' + ref + '\nStatus: Successful';
+  let old = document.getElementById('receiptModal'); if(old) old.remove();
+  let m = document.createElement('div');
+  m.id = 'receiptModal';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto';
+  m.innerHTML = '<div style="background:#fff;width:100%;max-width:340px;border-radius:24px;padding:24px 20px 16px;text-align:center;font-family:sans-serif;color:#111">'
+    + '<div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(180deg,#FFD700,#FF8C00);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#000;margin:0 auto;box-shadow:0 4px 12px rgba(255,180,0,.4);border:3px solid #fff;outline:2px solid #FFD700">JC</div>'
+    + '<div style="font-size:13px;font-weight:800;letter-spacing:1px;color:#888;margin-top:8px">JAYCOIN</div>'
+    + (localStorage.getItem('jaycoin_dp_'+to) ? '<div style="position:relative;width:72px;height:72px;margin:14px auto 8px"><img src="'+localStorage.getItem('jaycoin_dp_'+to)+'" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #16a34a"><div style="position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#16a34a;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;border:2px solid #fff">✓</div></div>' : '<div style="width:58px;height:58px;border-radius:50%;background:#16a34a;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:14px auto 8px">✓</div>')
+    + '<div style="font-size:17px;font-weight:800">Transaction Successful</div>'
+    + '<div style="font-size:34px;font-weight:900;margin:10px 0 2px">' + amt + ' JC</div>'
+    + '<div style="font-size:13px;color:#888">Sent to @' + to + '</div>'
+    + '<div style="border-top:1px dashed #ddd;margin:16px 0"></div>'
+    + '<div style="text-align:left;font-size:14px;line-height:2.1;color:#333">'
+    + '<div style="display:flex;justify-content:space-between"><span style="color:#888">From</span><b>@' + state.user + '</b></div>'
+    + '<div style="display:flex;justify-content:space-between"><span style="color:#888">To</span><b>@' + to + '</b></div>'
+    + '<div style="display:flex;justify-content:space-between"><span style="color:#888">Amount</span><b>' + amt + ' JC</b></div>'
+    + '<div style="display:flex;justify-content:space-between"><span style="color:#888">Fee</span><b>0 JC</b></div>'
+    + '<div style="display:flex;justify-content:space-between"><span style="color:#888">Date</span><span style="font-size:12px">' + date + '</span></div>'
+    + '<div style="display:flex;justify-content:space-between"><span style="color:#888">Ref</span><b>' + ref + '</b></div>'
+    + '<div style="display:flex;justify-content:space-between"><span style="color:#888">Status</span><b style="color:#16a34a">Successful</b></div></div>'
+    + '<div style="border-top:1px dashed #ddd;margin:16px 0"></div>'
+    + '<div style="font-size:12px;color:#92400e;font-weight:700;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px;margin-top:8px">Verify in the app. Do not rely on screenshots alone.</div>'+ '<button onclick="sharePaperReceipt()" style="width:100%;padding:14px;border:0;border-radius:14px;background:#16a34a;color:#fff;font-weight:900;margin-top:12px">Share Receipt</button>'
++ '<button onclick="downloadPaperReceipt()" style="width:100%;padding:14px;border:1px solid #ddd;border-radius:14px;background:#fff;color:#111;font-weight:800;margin-top:8px">Download Receipt</button>'
+    + '<button onclick="closeReceipt()" style="width:100%;padding:14px;border:0;border-radius:14px;background:#FFD700;color:#000;font-weight:900;margin-top:8px">Done</button></div>';
+  document.body.appendChild(m);
+  let a = document.getElementById('sendAmt'); if(a) a.value='';
+}
+async function drawReceiptCanvas(){
+  let r = window._lastReceipt; let c = document.createElement('canvas'); c.width=420; c.height=640;
+  let x = c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,420,640);
+  x.fillStyle='#FFD700'; x.beginPath(); x.arc(210,70,38,0,7); x.fill();
+  x.fillStyle='#000'; x.textAlign='center'; x.font='900 26px sans-serif'; x.fillText('JC',210,80);let dp=localStorage.getItem('jaycoin_dp_'+state.user)||state.dp||'';
+if(dp){try{let img=new Image();await new Promise(function(res,rej){img.onload=res;img.onerror=rej;img.src=dp;});x.save();x.beginPath();x.arc(210,70,38,0,7);x.clip();x.drawImage(img,172,32,76,76);x.restore();}catch(e){}}
+  x.fillStyle='#888'; x.font='700 12px sans-serif'; x.fillText('JAYCOIN',210,128);
+  x.fillStyle='#16a34a'; x.beginPath(); x.arc(210,178,28,0,7); x.fill();
+  x.fillStyle='#fff'; x.font='900 26px sans-serif'; x.fillText('✓',210,188);
+  x.fillStyle='#111'; x.font='800 18px sans-serif'; x.fillText('Transaction Successful',210,232);
+  x.font='900 36px sans-serif'; x.fillText(r.amt+' JC',210,278);
+  x.fillStyle='#888'; x.font='14px sans-serif'; x.fillText('Sent to @'+r.to,210,300);
+  x.fillStyle='#ddd'; x.fillRect(30,320,360,1);
+  x.fillStyle='#333'; x.textAlign='left'; x.font='15px sans-serif'; let y=355;
+  x.fillStyle='#888'; x.fillText('From',30,y); x.fillStyle='#111'; x.fillText('@'+state.user,300,y); y+=36;
+  x.fillStyle='#888'; x.fillText('To',30,y); x.fillStyle='#111'; x.fillText('@'+r.to,300,y); y+=36;
+  x.fillStyle='#888'; x.fillText('Amount',30,y); x.fillStyle='#111'; x.fillText(r.amt+' JC',300,y); y+=36;
+  x.fillStyle='#888'; x.fillText('Fee',30,y); x.fillStyle='#111'; x.fillText('0 JC',300,y); y+=36;
+  x.fillStyle='#888'; x.fillText('Date',30,y); x.fillStyle='#111'; x.font='12px sans-serif'; x.fillText(r.date,220,y); x.font='15px sans-serif'; y+=36;
+  x.fillStyle='#888'; x.fillText('Ref',30,y); x.fillStyle='#111'; x.fillText(r.ref,300,y); y+=36;
+  x.fillStyle='#888'; x.fillText('Status',30,y); x.fillStyle='#16a34a'; x.fillText('Successful',300,y);
+  return c;
+}
+async function downloadPaperReceipt(){ let c=await drawReceiptCanvas(); let a=document.createElement('a'); a.download='JayCoin-Receipt-'+window._lastReceipt.ref+'.png'; a.href=c.toDataURL('image/png'); a.click(); }
+async function sharePaperReceipt(){ try{ let c=await drawReceiptCanvas(); let b=await new Promise(function(r){c.toBlob(r,'image/png');}); let f=new File([b],'JayCoin-Receipt.png',{type:'image/png'}); if(navigator.share && navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'JayCoin Receipt', text:window._lastReceiptText}); return; } downloadPaperReceipt(); window.open('https://wa.me/?text='+encodeURIComponent(window._lastReceiptText),'_blank'); }catch(e){ downloadPaperReceipt(); } }
+function closeReceipt(){ let m=document.getElementById('receiptModal'); if(m) m.remove(); }
+if(typeof doSend==='function' && !window._receiptHooked){ window._receiptHooked=true; let o=doSend; doSend=function(){ if(window._pendingDelete){ o(); return; } let to=window._pendingTo, amt=window._pendingAmt; let date=new Date().toLocaleString(); o(); setTimeout(function(){ if(to&&amt) showReceipt(to,amt,date); },300); }; }
+</script><script>
+// --- JAYCOIN USDT BUTTON (HIDDEN UNTIL ADMIN SHOWS IT) ---
+function openUSDTModal(){
+  let old=document.getElementById('usdtModal'); if(old) old.remove();
+  let m=document.createElement('div'); m.id='usdtModal';
+  m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+  m.innerHTML='<div style="background:#fff;width:100%;max-width:340px;border-radius:20px;padding:22px;text-align:center;font-family:sans-serif;color:#111">'
+  +'<div style="font-size:32px">💳</div><div style="font-size:18px;font-weight:900;margin:6px 0">Send USDT Address</div>'
+  +'<div style="font-size:12px;color:#666">Send your USDT <b>BEP20</b> (BSC) address to Admin for withdrawal.<br>Must start with <b>0x</b></div>'
+  +'<input id="usdtInput" placeholder="0x..." style="width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:14px 0;font-size:14px;box-sizing:border-box" />'
+  +'<div id="usdtErr" style="color:red;font-size:12px;min-height:16px"></div>'
+  +'<button onclick="saveUSDT()" style="width:100%;padding:14px;border:0;border-radius:14px;background:#FFD700;color:#000;font-weight:900">Submit to Admin ✓</button>'
+  +'<button onclick="closeUSDT()" style="width:100%;padding:12px;border:0;background:none;color:#888;font-weight:700;margin-top:6px">Cancel</button></div>';
+  document.body.appendChild(m);
+  let saved = localStorage.getItem("jc_usdt_"+(window.state?state.user:"")); if(saved) document.getElementById('usdtInput').value=saved;
+}
+function closeUSDT(){ let m=document.getElementById('usdtModal'); if(m) m.remove(); }
+function saveUSDT(){
+  let v=document.getElementById('usdtInput').value.trim();
+  let err=document.getElementById('usdtErr');
+  if(!v.startsWith('0x') || v.length!==42){ err.textContent='Invalid BEP20 address! Must be 0x + 42 characters.'; return; }
+  let user = window.state?state.user:"user";
+  let date = new Date().toLocaleString();
+  localStorage.setItem("jc_usdt_"+user, v);
+  let all=JSON.parse(localStorage.getItem("jc_all_usdt")||"{}");
+  all[user]={address:v, date:date};
+  localStorage.setItem("jc_all_usdt", JSON.stringify(all));
+  closeUSDT();
+  alert('Submitted to Admin! ✅\n\n@'+user+'\n'+v);
+}
+function updateUSDTBtn(){
+  let b=document.getElementById('usdtBtn');
+  if(!b) return;
+  let show = localStorage.getItem("jc_usdt_show")==="1";
+  b.style.display = show ? "block" : "none";
+}
+if(!document.getElementById('usdtBtn')){
+  let b=document.createElement('button'); b.id='usdtBtn'; b.textContent='💳 USDT Address';
+  b.style.cssText='position:fixed;right:12px;bottom:90px;z-index:99990;background:#111;color:#FFD700;border:1px solid #FFD700;padding:9px 12px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.3);display:none';
+  b.onclick=openUSDTModal; document.body.appendChild(b);
+}
+updateUSDTBtn();
+// Check every 2 seconds in case Admin change am
+setInterval(updateUSDTBtn, 2000);
+</script>
+<script>
+// --- FIX GHOST SEND - OVERRIDE doSend ---
+let _oldDoSend = doSend;
+doSend = function(){
+  let to = window._pendingTo, amt = window._pendingAmt;
+  let allUsers = JSON.parse(localStorage.getItem('jaycoin_users')||'{}');
+  // Use real key (case-insensitive)
+  let realTo = null;
+  for(let k in allUsers){ if(k.toLowerCase()===String(to).toLowerCase()) realTo=k; }
+  if(!realTo){
+    document.getElementById('sendModal').style.display='none';
+    alert('❌ User does not exist!\n\n@'+to+' is not on JayCoin.\nPlease check the spelling.');
+    return;
+  }
+  window._pendingTo = realTo;
+  _oldDoSend();
+};
+</script><script>
+// --- TRANSLATE ALL PIDGIN TO NORMAL ENGLISH ---
+let _oldAlert2 = window.alert;
+window.alert = function(msg){
+  if(typeof msg==='string'){
+    msg = msg
+      .replace(/User no exist!/g, 'User does not exist!')
+      .replace(/no dey for JayCoin/g, 'is not on JayCoin')
+      .replace(/Check spelling well/g, 'Please check the spelling')
+      .replace(/You don check-in today already!/g, 'You have already checked in today!')
+      .replace(/You don share today already!/g, 'You have already shared today!')
+      .replace(/You don claim this before/g, 'You have already claimed this')
+      .replace(/You don follow/g, 'You have already followed')
+      .replace(/Follow \/ Join am, then tap Claim/g, 'Follow / Join, then tap Claim')
+      .replace(/Follow \/ Join am, then come back and tap Claim/g, 'Follow / Join, then come back and tap Claim')
+      .replace(/This no fit undo/g, 'This cannot be undone')
+      .replace(/Wait for Admin notification/g, 'Please wait for Admin notification')
+      .replace(/Sending is locked by Admin/g, 'Sending is locked by Admin')
+      .replace(/E no clear again/g, '')
+      .replace(/You don /g, 'You have ');
+  }
+  return _oldAlert2(msg);
+};
+// Also fix the texts that show on screen (not alerts)
+// setInterval(function(){
+  let s = document.getElementById('sendStatus');
+  if(s && s.textContent.includes('Sending is OPEN')) s.textContent = '🟢 Sending is OPEN! You can send JC now.';
+  if(s && s.textContent.includes('Sending is LOCKED')) s.textContent = '🔒 Sending is LOCKED. Please wait for Admin notification.';
+}, 1000);
+</script><script>
+// --- INTERNATIONAL PHONE ---
+setInterval(function(){
+  let p = document.getElementById('phoneInput');
+  if(p && p.placeholder.includes('0816')) p.placeholder = 'Phone e.g +1 234567890 (Optional)';
+  let np = document.getElementById('newPhone');
+  if(np && np.placeholder.includes('10')) np.placeholder = 'Phone with country code e.g +234...';
+}, 2000);
+</script><script>function showPopup(msg){
+  document.getElementById('jayPopupMsg').innerText = msg;
+  document.getElementById('jayPopup').style.display='flex';
+}
+function closeJayPopup(){
+  document.getElementById('jayPopup').style.display='none';
+}
+window.alert = showPopup;
+// --- GDPR CONSENT ---
+function saveConsent(v){
+  localStorage.setItem('jaycoin_consent', v ? 'accepted' : 'declined');
+  document.getElementById('gdprBox').style.display='none';
+  showPopup(v ? 'Thanks! Personalized Ads ON' : 'Ok! Non-personalized Ads only');
+}
+function openPrivacy(){
+  document.getElementById('privacyBox').style.display='flex';
+}
+function closePrivacy(){
+  document.getElementById('privacyBox').style.display='none';
+}
+// Show consent once if person never choose
+if(!localStorage.getItem('jaycoin_consent')){
+  setTimeout(function(){
+    document.getElementById('gdprBox').style.display='block';
+  }, 1500);
+} 
+// --- INTERNATIONAL PHONE VALIDATION ---
+let _oldUpdatePhone = updatePhone;
+updatePhone = function(){
+  let p = document.getElementById('newPhone').value.trim();
+  let digits = p.replace(/[^0-9]/g, '');
+  if(!p || digits.length < 7){
+    alert('Please enter a valid phone number with country code, e.g. +1 234 567 8900');
+    return;
+  }
+  state.phone = p;
+  if(typeof saveAll==='function') saveAll();
+  alert('Phone saved: ' + p);
+};
+</script><script>
+// --- FIX NOTIFICATION BOARD - Show on top, no overlap ---
+function fixNoticeBoard(){
+  let n = document.getElementById('noticeBox');
+  if(!n) return;
+  // Make it sit above header, not behind it
+  n.style.position = 'relative';
+  n.style.top = '0';
+  n.style.left = '0';
+  n.style.right = '0';
+  n.style.zIndex = '999';
+  n.style.display = 'block';
+  n.style.background = '#FFD700';
+  n.style.color = '#000';
+  n.style.padding = '10px';
+  n.style.borderRadius = '10px';
+  n.style.margin = '10px 0';
+  n.style.fontWeight = '800';
+  n.style.textAlign = 'center';
+  n.style.overflow = 'hidden';
+  document.body.style.paddingTop = '0px';
+}
+// setInterval(fixNoticeBoard, 3000);
+fixNoticeBoard();
+function updateTotalUsers(){
+  try{
+    var n = 0;
+    if(typeof allUsers!=='undefined' && allUsers) n = Object.keys(allUsers).length;
+    else if(typeof A!=='undefined' && A) n = Object.keys(A).length;
+    else { var u = JSON.parse(localStorage.getItem('jaycoin_users')||'{}'); n = Object.keys(u).length; }
+    var el = document.getElementById('totalUsersShow');
+    if(el) el.textContent = '👥 Total Users: ' + n + ' miners';
+  }catch(e){}
+}
+setInterval(updateTotalUsers, 2000);
+updateTotalUsers();</script><div id="jayPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#111;color:#fff;padding:22px;border-radius:16px;width:85%;max-width:320px;text-align:center;border:2px solid #FFD700;">
+    <div id="jayPopupMsg" style="font-size:17px;font-weight:700;margin-bottom:15px;"></div>
+    <button onclick="closeJayPopup()" style="background:#FFD700;color:#000;border:none;padding:10px 30px;border-radius:10px;font-weight:800;">OK</button>
+  </div>
+</div><!-- GDPR CONSENT + PRIVACY -->
+<div id="gdprBox" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:16px;z-index:100000;border-top:2px solid #FFD700;">
+  <b style="color:#FFD700;">🍪 We use Ads & Cookies</b>
+  <p style="font-size:13px;margin:6px 0 10px;">JayCoin shows Rewarded Ads to give you free JC. By tapping Accept, you agree to personalized Ads. For Europe (GDPR), you can Decline and still use JayCoin with non-personalized Ads.</p>
+  <div style="display:flex;gap:10px;">
+    <button onclick="saveConsent(1)" style="flex:1;background:#FFD700;color:#000;border:none;padding:11px;border-radius:10px;font-weight:900;">Accept</button>
+    <button onclick="saveConsent(0)" style="flex:1;background:#333;color:#fff;border:1px solid #555;padding:11px;border-radius:10px;font-weight:800;">Decline</button>
+  </div>
+  <p onclick="openPrivacy()" style="text-align:center;font-size:12px;text-decoration:underline;margin:10px 0 0;cursor:pointer;color:#FFD700;">View Privacy Policy</p>
+</div>
+
+<div id="privacyBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100001;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#111;color:#fff;padding:20px;border-radius:16px;max-width:360px;max-height:80vh;overflow:auto;border:2px solid #FFD700;">
+    <h3 style="color:#FFD700;margin-top:0;">JayCoin Privacy Policy</h3>
+    <p style="font-size:13px;line-height:1.6;">
+    <b>1. What we collect:</b> Username, phone (optional), balance, tasks done. We do NOT collect password for other apps.<br><br>
+    <b>2. Ads:</b> We use third-party ad networks to show Ads. They may use your device ID to show Ads. You can Accept or Decline personalized Ads. Decline = still use app, but Ads cannot be personalized.<br><br>
+    <b>3. Europe (GDPR):</b> You have right to see, delete or ask us to delete your data. Contact us via JayCoin Support in-app.<br><br>
+    <b>4. Kids:</b> JayCoin is for 18+. If you are under 18, use with parent permission.<br><br>
+    <b>5. Withdraw:</b> Withdraw is processed by Admin. Fake activity / cheating fit cause account block.<br><br>
+    <b>Last updated:</b> 2026
+    </p>
+    <button onclick="closePrivacy()" style="width:100%;background:#FFD700;color:#000;border:none;padding:11px;border-radius:10px;font-weight:900;">Close</button>
+  </div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script><div style="text-align:center;padding:20px 10px 40px;color:#9CA3AF;font-size:12px;line-height:2;">
+<a href="#" onclick="showPage('aboutPage');return false;" style="color:#FACC15;">About Us</a> • 
+<a href="#" onclick="showPage('contactPage');return false;" style="color:#FACC15;">Contact Us</a> • 
+<a href="#" onclick="showPage('termsPage');return false;" style="color:#FACC15;">Terms</a>
+<div>© 2026 JayCoin • Halal Ads Only • No Gambling</div>
+</div>
+<div id="aboutPage" style="display:none;position:fixed;inset:0;background:#070B14;z-index:999999;overflow:auto;padding:20px;"><h2>About JayCoin</h2><p style="color:#D1D5DB;line-height:1.7;">JayCoin is a free mining app. Mine every 4 hours, do tasks, invite friends. No gambling, no betting.</p><button onclick="hidePages()" style="background:#FACC15;border:none;padding:12px 24px;border-radius:12px;font-weight:900;">← BACK</button></div>
+<div id="contactPage" style="display:none;position:fixed;inset:0;background:#070B14;z-index:999999;overflow:auto;padding:20px;"><h2>Contact Us</h2><p style="color:#D1D5DB;">Email: jaycoin.support@gmail.com<br>We reply within 24 hours.<br>JayCoin, Team</p><button onclick="hidePages()" style="background:#FACC15;border:none;padding:12px 24px;border-radius:12px;font-weight:900;">← BACK</button></div>
+<div id="termsPage" style="display:none;position:fixed;inset:0;background:#070B14;z-index:999999;overflow:auto;padding:20px;"><h2>Terms</h2><p style="color:#D1D5DB;">1. Free to mine. 2. One account. 3. No cheating. 4. JC has no value yet. 5. No gambling.</p><button onclick="hidePages()" style="background:#FACC15;border:none;padding:12px 24px;border-radius:12px;font-weight:900;">← BACK</button></div>
+<script>function showPage(id){['aboutPage','contactPage','termsPage'].forEach(function(p){document.getElementById(p).style.display='none';});document.getElementById(id).style.display='block';}function hidePages(){['aboutPage','contactPage','termsPage'].forEach(function(p){document.getElementById(p).style.display='none';});}</script><script data-cfasync="false" src="https://bauval.org/14/cdc6d9a52e4c0571698db7ad5219f650"></script><script>
+setInterval(function(){
+  var logged = localStorage.getItem('jaycoin_current');
+  var tabs = document.querySelector('.tabs');
+  var mine = document.getElementById('mineTab');
+  if(tabs) tabs.style.display = logged ? 'flex' : 'none';
+  if(mine) mine.style.display = logged ? 'block' : 'none';
+}, 500);
+</script><script>
+function addCommas(){
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var n;
+while(n=w.nextNode()){
+var p=n.parentElement;
+if(!p||p.closest('script,style,a,input,textarea'))continue;
+if(/code|link|phone/i.test(p.id+' '+p.className))continue;
+if(/https?:|ID:|Code:/i.test(n.nodeValue))continue;
+n.nodeValue=n.nodeValue.replace(/\b\d{4,}(\.\d+)?\b/g,function(m){
+var a=m.split('.');
+a[0]=a[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+return a.join('.');
+});
+}
+}
+setInterval(addCommas,1000);
+addCommas();
+</script><style>
+*{overflow-wrap:anywhere!important;word-break:break-word!important;box-sizing:border-box!important}button{white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}
+</style><button onclick="enableNotifications()" style="position:fixed;bottom:90px;right:15px;z-index:9999;padding:12px 16px;border:none;border-radius:25px;background:#f5b301;color:#000;font-weight:bold;">
+🔔 Enable Notifications
+</button><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+
+<script>
+if (!firebase.apps.length) {
+  firebase.initializeApp({
+    apiKey: "AIzaSyDMvvjkcaT3jKHplRGhxnDBt8RbHXITQsw",
+    authDomain: "jay-coin.firebaseapp.com",
+    projectId: "jay-coin",
+    storageBucket: "jay-coin.firebasestorage.app",
+    messagingSenderId: "765148208857",
+    appId: "1:765148208857:web:57c7ce579e14a8d93328c8"
+  });
+}
+
+async function enableNotifications() {
+  try {
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      alert("Notification permission denied");
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+
+    const token = await firebase.messaging().getToken({
+      vapidKey: "BOP2-P99WX23o0mP4fz20mMnd8B8xKkDx8poTpQISwWbiAJz2o8Xk5Pv7ep-QBqMFVC_m_M6xBrrupa8pERF53w",
+      serviceWorkerRegistration: registration
+    });
+
+    console.log("FCM Token:", token);
+    alert("Notification enabled successfully!");
+    return token;
+
+  } catch (error) {
+    console.error(error);
+    alert("Error: " + error.message);
+  }
+}
+</script><!-- Moving Gatari Background ⛏️ -->
+<style>
+#gatariBg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}
+.gatari{position:absolute;top:-60px;animation:gatariFall linear infinite;opacity:.85}
+@keyframes gatariFall{
+  0%{transform:translateY(-60px) rotate(-25deg)}
+  50%{transform:translateY(55vh) rotate(25deg)}
+  100%{transform:translateY(115vh) rotate(-25deg)}
+}
+body>*{position:relative;z-index:1}
+#gatariBg{z-index:9999!important}
+</style>
+<div id="gatariBg"></div>
+<script>
+(function(){
+  var bg=document.getElementById('gatariBg');
+  for(var i=0;i<26;i++){
+    var g=document.createElement('div');
+    g.className='gatari';
+    g.textContent='⛏️';
+    g.style.left=Math.random()*100+'vw';
+    g.style.fontSize=(20+Math.random()*28)+'px';
+    g.style.animationDuration=(6+Math.random()*8)+'s';
+    g.style.animationDelay=(-Math.random()*10)+'s';
+    bg.appendChild(g);
+  }
+})();
+</script><script>
+for(var i=0;i<26;i++){
+  var g=document.createElement('div');
+  g.textContent='⛏️';
+  g.style.cssText='position:fixed;top:-60px;z-index:9999999;pointer-events:none;left:'+(Math.random()*95)+'vw;font-size:'+(24+Math.random()*28)+'px;transition:transform 8s linear;';
+  document.body.appendChild(g);
+  (function(el){
+    setTimeout(function(){el.style.transform='translateY(115vh) rotate(360deg)'},50);
+    setInterval(function(){
+      el.style.transition='none';
+      el.style.transform='translateY(0)';
+      setTimeout(function(){
+        el.style.transition='transform 8s linear';
+        el.style.transform='translateY(115vh) rotate(360deg)';
+      },50);
+    },8500);
+  })(g);
+}
+</script><style>
+.gatari2{position:fixed;top:-60px;z-index:9999999;pointer-events:none;animation:gatariFall2 linear infinite}
+@keyframes gatariFall2{
+  0%{transform:translate(0,-60px) rotate(-20deg)}
+  25%{transform:translate(30px,30vh) rotate(20deg)}
+  50%{transform:translate(-30px,60vh) rotate(-20deg)}
+  75%{transform:translate(30px,90vh) rotate(20deg)}
+  100%{transform:translate(0,115vh) rotate(-20deg)}
+}
+</style>
+<script>
+document.querySelectorAll('div').forEach(function(el){
+  if(el.textContent.trim()==='⛏️') el.remove();
+});
+for(var i=0;i<18;i++){
+  var g=document.createElement('div');
+  g.className='gatari2';
+  g.textContent='⛏️';
+  g.style.left=(i*5.5+Math.random()*3)+'vw';
+  g.style.fontSize=(22+Math.random()*20)+'px';
+  g.style.animationDuration=(7+Math.random()*6)+'s';
+  g.style.animationDelay=(-Math.random()*10)+'s';
+  document.body.appendChild(g);
+}
+</script></html>
